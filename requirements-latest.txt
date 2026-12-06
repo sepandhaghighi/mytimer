@@ -1,4 +1,4 @@
-nava==0.9
+nava==1.0
 art==6.5
 jdatetime==6.1.1
 colorama==0.4.6
