@@ -248,6 +248,20 @@ def get_timer_template(vertical: bool, hide_second: bool) -> str:
     return TIME_HM_TEMPLATE_HORIZONTAL if hide_second else TIME_HMS_TEMPLATE_HORIZONTAL
 
 
+def resolve_color(color: str, prefix: Any) -> str:
+    """
+    Resolve colorama attribute name.
+
+    :param color: color name
+    :param prefix: colorama attribute prefix
+    """
+    normalized = color.strip().upper()
+    if normalized == "RANDOM":
+        normalized = random.choice(COLORS_LIST).upper()
+    if normalized.startswith("LIGHT"):
+        normalized += "_EX"
+    return getattr(prefix, normalized, "")
+
 def set_color(color: str) -> None:
     """
     Set text color.
