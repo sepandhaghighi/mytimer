@@ -5,9 +5,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- `resolve_color` function
 ### Changed
 - Build system modified
 - `Python 3.15` added to `test.yml`
+- `set_color` function modified
+- `set_bg_color` function modified
 ## [2.7] - 2026-10-09
 ### Added
 - `--no-second` argument
