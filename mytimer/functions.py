@@ -269,7 +269,7 @@ def set_color(color: str) -> None:
     :param color: color name
     """
     if color:
-        print(_resolve_color(color, Fore), end="")
+        print(resolve_color(color, Fore), end="")
 
 
 def set_bg_color(bg_color: str) -> None:
@@ -279,7 +279,7 @@ def set_bg_color(bg_color: str) -> None:
     :param bg_color: background color name
     """
     if bg_color:
-        print(_resolve_color(bg_color, Back))
+        print(resolve_color(bg_color, Back))
 
 
 def set_intensity(intensity: str) -> None:
