@@ -248,6 +248,20 @@ def get_timer_template(vertical: bool, hide_second: bool) -> str:
     return TIME_HM_TEMPLATE_HORIZONTAL if hide_second else TIME_HMS_TEMPLATE_HORIZONTAL
 
 
+def resolve_color(color: str, prefix: Any) -> str:
+    """
+    Resolve colorama attribute name.
+
+    :param color: color name
+    :param prefix: colorama attribute prefix
+    """
+    normalized = color.strip().upper()
+    if normalized == "RANDOM":
+        normalized = random.choice(COLORS_LIST).upper()
+    if normalized.startswith("LIGHT"):
+        normalized += "_EX"
+    return getattr(prefix, normalized, "")
+
 def set_color(color: str) -> None:
     """
     Set text color.
@@ -255,12 +269,7 @@ def set_color(color: str) -> None:
     :param color: color name
     """
     if color:
-        color = color.strip().upper()
-        if color == "RANDOM":
-            color = random.choice(COLORS_LIST).upper()
-        if color.startswith("LIGHT"):
-            color += "_EX"
-        print(getattr(Fore, color, ""), end="")
+        print(resolve_color(color, Fore), end="")
 
 
 def set_bg_color(bg_color: str) -> None:
@@ -270,12 +279,7 @@ def set_bg_color(bg_color: str) -> None:
     :param bg_color: background color name
     """
     if bg_color:
-        bg_color = bg_color.strip().upper()
-        if bg_color == "RANDOM":
-            bg_color = random.choice(COLORS_LIST).upper()
-        if bg_color.startswith("LIGHT"):
-            bg_color += "_EX"
-        print(getattr(Back, bg_color, ""))
+        print(resolve_color(bg_color, Back))
 
 
 def set_intensity(intensity: str) -> None:
